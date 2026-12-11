@@ -1,68 +1,127 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-*{box-sizing:border-box}
-body{font-family:'Cairo';margin:0;background:#F0F6FF;color:#0F172A;direction:rtl}
-.topbar{background:linear-gradient(90deg,#FF4D8D,#7C3AED,#2563EB);color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.topbar h2{margin:0;font-size:20px;font-weight:900}
-.topbar p{margin:0;font-size:12px;opacity:.9}
-.logo{background:white;color:#FF4D8D;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-.wrap{max-width:620px;margin:auto;padding:14px}
-.card{background:white;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(37,99,235,.08);border:1px solid #E0E7FF}
-.card h3{margin:0;font-size:18px}
-.card p{color:#64748B;font-size:13px;margin:5px 0}
-.btn{border:none;padding:12px 16px;border-radius:14px;font-family:'Cairo';font-weight:900;cursor:pointer;color:white;background:linear-gradient(90deg,#FF4D8D,#2563EB)}
-.btn-dark{background:#0F172A}
-.btn-green{background:linear-gradient(90deg,#10B981,#06B6D4)}
-input,select{width:100%;padding:14px;border:2px solid #E0E7FF;border-radius:14px;font-family:'Cairo';margin:7px 0;outline:none;font-size:15px}
-input:focus{border-color:#FF4D8D}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{border-radius:18px;padding:16px;color:white}
-.stat b{font-size:28px;display:block}
-.stat span{font-size:13px}
-.pie{width:190px;height:190px;border-radius:50%;margin:16px auto;background:conic-gradient(#FF4D8D 0 40%,#2563EB 40% 65%,#10B981 65% 80%,#F59E0B 80% 90%,#EF4444 90% 100%);position:relative}
-.pie:after{content:"86% نجاح";position:absolute;inset:48px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#FF4D8D;font-size:15px}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;font-weight:bold}
-.bar-wrap{display:flex;align-items:end;gap:10px;height:160px;justify-content:center;border-bottom:2px solid #E5E7FF}
-.bar{width:58px;border-radius:12px 12px 0 0;text-align:center;color:white;font-weight:900;font-size:12px;padding-top:8px;background:linear-gradient(#FF4D8D,#2563EB)}
-.bar-label{display:flex;gap:10px;justify-content:center;font-size:11px;color:#64748B;margin-top:6px}
-.student{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #F1F5F9}
-.badge{background:linear-gradient(90deg,#FF4D8D,#2563EB);color:white;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900}
-.tabs{display:flex;gap:8px;margin:10px 0}
-.tabs button{flex:1;padding:10px;border:none;border-radius:12px;font-family:'Cairo';font-weight:bold;cursor:pointer;background:#EFF6FF}
-.tabs button.active{background:#0F172A;color:white}
-.hidden{display:none}
-.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:14px;background:#FFF1F5;border:2px solid #FCE7F3;border-radius:14px;cursor:pointer;font-family:'Cairo';font-size:16px}
-.selected{background:#FBCFE8!important;border-color:#FF4D8D!important;font-weight:bold}
-.progress{height:10px;background:#E0E7FF;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress div{height:100%;background:linear-gradient(90deg,#FF4D8D,#2563EB)}
+*{box-sizing:border-box}body{font-family:Arial;text-align:center;background:#0f0f1e;color:white;margin:0;padding:15px}
+.card{background:#1e1e35;max-width:700px;margin:15px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1{font-size:26px;background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+input,select,textarea{display:block;width:95%;padding:13px;margin:10px auto;border-radius:12px;border:1px solid #444;background:#2a2a45;color:white;font-size:16px}
+button{padding:13px 22px;margin:6px;border:none;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;font-weight:bold;cursor:pointer;font-size:16px}
+.opt{display:block;width:100%;text-align:right;margin:7px 0;padding:14px;background:#2a2a45;border:1px solid #444;border-radius:12px;cursor:pointer;font-size:16px;color:white}
+.correct{background:#22c55e!important}.wrong{background:#ef4444!important}
+.subj{display:inline-block;width:45%;margin:6px;padding:16px;background:#2a2a45;border:1px solid #555;border-radius:15px;cursor:pointer}
+.subj b{display:block;font-size:17px}.subj span{font-size:13px;color:#aaa}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}th,td{border:1px solid #444;padding:8px}th{background:#7c3aed}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px}.ok{background:#22c55e}.fail{background:#ef4444}.wait{background:#f59e0b}
 </style>
-<div class="topbar"><div><h2>منصة نغم الأكاديمية ✨</h2><p>Nagham Adel - Digital Transformation</p></div><div style="display:flex;gap:8px;align-items:center"><button class="btn" onclick="showPage('add')">+ إضافة طالب</button><div class="logo">ن</div></div></div>
-<div class="wrap" id="dashPage">
-<div class="card" style="background:linear-gradient(135deg,#FF4D8D,#7C3AED,#2563EB);color:white;border:none"><h3 style="font-size:22px">👋 أهلاً يا نغم</h3><p style="color:white">إجمالي الطلاب: <b id="totalTxt">7 طلاب</b></p><div class="progress" style="background:rgba(255,255,255,.3)"><div style="width:86%;background:white"></div></div><p style="color:white">نسبة النجاح 86% - كملي يا بطلة 💪</p></div>
-<div class="stat-grid"><div class="stat" style="background:linear-gradient(135deg,#0F172A,#334155)"><span>📊 إجمالي الطلاب</span><b id="statTotal">7</b><span>طالب مسجل ✅</span></div><div class="stat" style="background:linear-gradient(135deg,#2563EB,#06B6D4)"><span>📈 متوسط النتائج</span><b>77.2%</b><span>المتوسط العام</span></div><div class="stat" style="background:linear-gradient(135deg,#FF4D8D,#FB7185)"><span>🏆 أعلى نسبة</span><b>94.4%</b><span>نغم عادل - الأولى</span></div><div class="stat" style="background:linear-gradient(135deg,#10B981,#059669)"><span>✅ نسبة النجاح</span><b>86%</b><span>6 ناجح / 1 راسب</span></div></div>
-<div class="card"><h3>🥧 توزيع التقديرات</h3><p>توزيع تقديرات الطلاب</p><div class="pie"></div><div class="legend"><span>🩷 A ممتاز 40%</span><span>💙 A+ ممتاز جداً 25%</span><span>💚 B جيد جداً 15%</span><span>🧡 C مقبول 10%</span><span>❤️ F راسب 10%</span></div></div>
-<div class="card"><h3>📊 متوسطات المواد</h3><p>مقارنة أداء الطلاب (من 100)</p><div class="bar-wrap"><div class="bar" style="height:85%">85</div><div class="bar" style="height:78%;background:linear-gradient(#2563EB,#06B6D4)">78</div><div class="bar" style="height:92%;background:linear-gradient(#10B981,#06B6D4)">92</div><div class="bar" style="height:70%;background:linear-gradient(#F59E0B,#F97316)">70</div><div class="bar" style="height:65%;background:linear-gradient(#7C3AED,#EC4899)">65</div></div><div class="bar-label"><span>تحول رقمي</span><span>إنجليزي</span><span>رياضيات</span><span>عربي</span><span>علوم</span></div></div>
-<div class="card"><h3>📋 كشف درجات الطالب</h3><p>ابحثي باسم الطالب أو الرقم الأكاديمي</p><input id="searchInput" onkeyup="searchStudent()" placeholder="🔍 ابحثي باسم الطالب أو الرقم..."><div class="tabs"><button class="active" onclick="filterStudents('all',this)">كل الحالات</button><button onclick="filterStudents('ناجح',this)">ناجح</button><button onclick="filterStudents('راسب',this)">راسب</button></div><div id="studentList"></div></div>
-<div class="card" style="text-align:center;border:2px solid #FF4D8D"><h3>📝 امتحان Digital Transformation</h3><p>7 أسئلة | 15 دقيقة | 20 درجة | كشف غش شغال</p><input id="myName" placeholder="👤 اسمك الرباعي"><input id="mySeat" placeholder="🆔 رقم الجلوس"><button class="btn" style="width:100%;padding:15px;font-size:18px" onclick="goExam()">دخول الامتحان 🚀</button></div>
-<div class="card" style="text-align:center;color:#94A3B8;font-size:13px">Made with 💖 by Nagham Adel - 2026</div>
+
+<div class="card" id="login">
+<h1>✨ Nagham Pro Record ✨</h1>
+<p>Data Science Technology - First Year | جامعة حلوان التكنولوجية</p>
+<p>درجاتك ونتيجتك في كل المواد في مكان واحد</p>
+<h2>تسجيل الدخول</h2>
+<div style="display:flex;gap:10px;justify-content:center"><button onclick="setRole('طالب')">طالب 🎓</button><button onclick="setRole('إدارة')">الإدارة 👩‍💼</button></div>
+<p id="roleTxt">اختر نوع الحساب: طالب</p>
+<input id="name" placeholder="الاسم الرباعي - مثال: نغم عادل ...">
+<input id="code" placeholder="رقم الجلوس - مثال: 10001">
+<select id="grp"><option>الفرقة الأولى - جروب 1</option><option>الفرقة الأولى - جروب 2</option><option>الفرقة الأولى - جروب 3</option><option>الفرقة الأولى - جروب 4</option><option>الفرقة الأولى - جروب 5</option><option>الفرقة الأولى - جروب 6</option><option>الفرقة الأولى - جروب 7</option><option>الفرقة الأولى - جروب 8</option></select>
+<div id="adminFields" style="display:none"><input id="email" placeholder="البريد الإلكتروني"><input id="pass" type="password" placeholder="كلمة المرور"></div>
+<button onclick="goSubjects()">دخول ➜</button>
 </div>
-<div class="wrap hidden" id="examPage"><div class="card"><h3>أهلاً بيكي يا <span id="showName" style="color:#FF4D8D"></span> 🌸</h3><p>⏰ <b id="timer" style="color:#EF4444">15:00</b> | 🚪 خروج: <span id="tabCount">0</span> | 📋 نسخ: <span id="copyCount">0</span></p><div class="progress"><div id="progBar" style="width:14%"></div></div><h2 id="q"></h2><div id="options"></div><textarea id="essayInput" style="display:none;width:100%;padding:12px;border-radius:12px;font-family:'Cairo'" rows="4" placeholder="اكتبي إجابتك هنا..."></textarea><br><button class="btn btn-dark" onclick="prevQ()">⬅ السابق</button><button class="btn" onclick="nextQ()">التالي ➡</button><button class="btn btn-green" onclick="finish()">إنهاء ✅</button><div id="resultArea" class="hidden"><hr><h3 id="score" style="color:#FF4D8D"></h3><p id="percent"></p><p id="grade"></p><p id="status"></p><p id="details"></p><button class="btn btn-dark" onclick="showPage('dash')">رجوع للوحة التحكم ↩</button></div></div></div>
-<div class="wrap hidden" id="addPage"><div class="card"><h3>➕ إضافة طالب جديد</h3><input id="newName" placeholder="الاسم الرباعي"><input id="newSeat" placeholder="الرقم الأكاديمي"><input id="newSub" placeholder="الفرقة"><input id="newGrade" placeholder="الدرجة - مثال: 85%"><button class="btn" style="width:100%;padding:15px" onclick="addStudent()">حفظ الطالب ✅</button><button class="btn btn-dark" style="width:100%;padding:12px;margin-top:8px" onclick="showPage('dash')">إلغاء</button></div></div>
+
+<div class="card" id="subjects" style="display:none">
+<h2>📚 اختار المادة اللي هتمتحنها</h2>
+<p id="stuInfo"></p>
+<div id="subjList"></div>
+<button onclick="showTranscript()">📊 رصد الدرجات - كل المواد</button>
+<button onclick="showAdmin()">لوحة الإدارة</button>
+</div>
+
+<div class="card" id="instr" style="display:none">
+<h2 id="instrTitle"></h2><p>7 أسئلة: 4 اختياري + 2 صح وغلط + 1 مقالي</p><p>⏰ الوقت: 15 دقيقة | ⚠️ الخروج = غشاش | ⚠️ النسخ = غشاش</p>
+<button onclick="startExam()">ابدأ الامتحان 🚀</button>
+</div>
+
+<div class="card" id="exam" style="display:none">
+<h3 id="examInfo"></h3><h3>⏰ <span id="timer">15:00</span> | خروج: <span id="tabCount">0</span> | نسخ: <span id="copyCount">0</span></h3>
+<h2 id="q"></h2><div id="options"></div>
+<textarea id="essayInput" style="display:none" rows="4" placeholder="اكتب إجابتك هنا..."></textarea><br>
+<button onclick="prevQ()">⬅ السابق</button><button onclick="nextQ()">التالي ➜</button><button onclick="finish()">إنهاء وتسليم ✅</button>
+</div>
+
+<div class="card" id="result" style="display:none">
+<h2>🎉 النتيجة</h2><p id="studentInfo"></p><p id="score"></p><p id="percent"></p><p id="grade"></p><p id="status"></p><hr><h3>تفاصيل كل سؤال:</h3><p id="details"></p>
+<button onclick="backSubjects()">اختار مادة تانية</button><button onclick="showTranscript()">رصد الدرجات 📊</button>
+</div>
+
+<div class="card" id="transcript" style="display:none">
+<h2>📊 رصد الدرجات - Student Transcript</h2><p id="transInfo"></p>
+<h1 id="avgBig">--</h1><p>المتوسط العام لكل المواد</p><p id="transRank"></p>
+<table><tr><th>المادة</th><th>الدرجة / 20</th><th>النسبة</th><th>التقدير</th><th>الحالة</th></tr><tbody id="transTable"></tbody></table>
+<p id="transMsg"></p>
+<button onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+<button onclick="backSubjects()">رجوع للمواد</button>
+</div>
+
+<div class="card" id="admin" style="display:none">
+<h2>👩‍💼 لوحة الإدارة - Control Panel</h2><p id="adminStats"></p>
+<table><tr><th>الاسم</th><th>الكود</th><th>المادة</th><th>الجروب</th><th>الدرجة</th><th>التقدير</th><th>الحالة</th></tr><tbody id="table"></tbody></table>
+<button onclick="downloadExcel()">📥 تحميل Excel - كل النتائج</button>
+<button onclick="clearAll()">🗑️ مسح الكل</button>
+<button onclick="backSubjects()">رجوع</button>
+</div>
+
 <script>
-let students=[{name:"نغم عادل",seat:"#2026101",sub:"الفرقة الثالثة",grade:"94.4%",status:"ناجح"},{name:"أحمد محمد عبد الرحمن",seat:"#2026102",sub:"الفرقة الثالثة",grade:"88%",status:"ناجح"},{name:"مريم طارق حسن",seat:"#2026103",sub:"الفرقة الثالثة",grade:"82%",status:"ناجح"},{name:"يوسف خالد إبراهيم",seat:"#2026104",sub:"الفرقة الثالثة",grade:"76%",status:"ناجح"},{name:"سلمى هشام فؤاد",seat:"#2026105",sub:"الفرقة الثالثة",grade:"69%",status:"ناجح"},{name:"عمر سامي الشناوي",seat:"#2026106",sub:"الفرقة الثالثة",grade:"61%",status:"ناجح"},{name:"كريم وليد مصطفى",seat:"#2026107",sub:"الفرقة الثالثة",grade:"45%",status:"راسب"}];
-function render(list){list=list||students;let html="";list.forEach((s)=>{html+=`<div class="student"><div><b>${s.name}</b><br><small>${s.sub} - ${s.status}</small></div><div style="text-align:left"><span class="badge">${s.grade}</span><br><small>${s.seat}</small></div></div>`;});document.getElementById("studentList").innerHTML=html;document.getElementById("statTotal").innerText=students.length;document.getElementById("totalTxt").innerText=students.length+" طلاب";}
-render();
-function filterStudents(f,btn){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(f==="all")render();else render(students.filter(s=>s.status===f));}
-function searchStudent(){let v=document.getElementById("searchInput").value.toLowerCase();render(students.filter(s=>s.name.toLowerCase().includes(v)||s.seat.includes(v)));}
-function showPage(p){document.getElementById("dashPage").classList.toggle("hidden",p!=="dash");document.getElementById("examPage").classList.toggle("hidden",p!=="exam");document.getElementById("addPage").classList.toggle("hidden",p!=="add");window.scrollTo(0,0);}
-function addStudent(){let n=document.getElementById("newName").value;let s=document.getElementById("newSeat").value||"#2026108";let sub=document.getElementById("newSub").value||"الفرقة الثالثة";let g=document.getElementById("newGrade").value||"90%";if(!n){alert("اكتبي اسم الطالب");return;}let st=parseInt(g)>=50?"ناجح":"راسب";students.unshift({name:n,seat:s,sub:sub,grade:g,status:st});render();showPage("dash");alert("تمت إضافة الطالب ✅");}
-let questions=[{q:"ما هو التحول الرقمي؟",options:["استخدام التكنولوجيا لتطوير الأعمال والخدمات","شراء أجهزة فقط","إلغاء الإنترنت","طباعة الأوراق"],correct:"استخدام التكنولوجيا لتطوير الأعمال والخدمات"},{q:"أي مما يلي مثال على التحول الرقمي؟",options:["التعليم الأونلاين والامتحانات الإلكترونية","الكتابة على الورق","إرسال خطابات","الآلة الكاتبة"],correct:"التعليم الأونلاين والامتحانات الإلكترونية"},{q:"ما أهم فائدة للتحول الرقمي؟",options:["توفير الوقت والجهد وزيادة الدقة","زيادة الأوراق","إبطاء العمل","صعوبة الوصول"],correct:"توفير الوقت والجهد وزيادة الدقة"},{q:"أي أداة تستخدم في التحول الرقمي؟",options:["Google Forms والمنصات الإلكترونية","الآلة الحاسبة","السبورة","الراديو"],correct:"Google Forms والمنصات الإلكترونية"},{q:"التحول الرقمي يساعد على توفير الوقت وزيادة الدقة.",options:["صح","غلط"],correct:"صح"},{q:"التحول الرقمي يعني إلغاء التكنولوجيا تماماً.",options:["صح","غلط"],correct:"غلط"},{q:"اكتبي مقال قصير: ما هو دور التحول الرقمي في تطوير التعليم؟",options:[],correct:"مقالي",isEssay:true}];
-let current=0,userAnswers=["","","","","","",""],tabSwitches=0,copyAttempts=0,timeLeft=900,timerInterval;
-function goExam(){if(!document.getElementById("myName").value){alert("اكتبي اسمك");return;}document.getElementById("showName").innerText=document.getElementById("myName").value;showPage("exam");showQ();clearInterval(timerInterval);timerInterval=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById("timer").innerText=m+":"+(s<10?"0":"")+s;if(timeLeft<=0)finish();},1000);document.addEventListener("visibilitychange",()=>{if(document.hidden){tabSwitches++;document.getElementById("tabCount").innerText=tabSwitches;alert("تم رصد خروجك! غشاش");}});document.addEventListener("copy",e=>{e.preventDefault();copyAttempts++;document.getElementById("copyCount").innerText=copyAttempts;alert("النسخ ممنوع!");});}
-function showQ(){let qq=questions[current];document.getElementById("q").innerText="السؤال "+(current+1)+" من 7: "+qq.q;document.getElementById("progBar").style.width=((current+1)/7*100)+"%";if(qq.isEssay){document.getElementById("options").innerHTML="";document.getElementById("essayInput").style.display="block";document.getElementById("essayInput").value=userAnswers[current];}else{document.getElementById("essayInput").style.display="none";let html="";qq.options.forEach(o=>{html+=`<button class="opt" onclick="choose('${o}',this)">${o}</button>`;});document.getElementById("options").innerHTML=html;}}
-function choose(o,btn){userAnswers[current]=o;document.querySelectorAll(".opt").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");}
-function saveEssay(){if(questions[current].isEssay)userAnswers[current]=document.getElementById("essayInput").value;}
-function nextQ(){saveEssay();if(current<6){current++;showQ();}}
-function prevQ(){saveEssay();if(current>0){current--;showQ();}}
-function finish(){saveEssay();clearInterval(timerInterval);document.getElementById("resultArea").classList.remove("hidden");let c=0,det="";for(let i=0;i<6;i++){if(userAnswers[i]==questions[i].correct){c++;det+="السؤال "+(i+1)+": صح ✅<br>";}else{det+="السؤال "+(i+1)+": غلط ❌<br>";}}det+="السؤال 7 مقالي: تم الاستلام ✍️<br>";let score=Math.round(c*2.5);let per=Math.round((c/6)*100);let grade=per>=90?"ممتاز":per>=75?"جيد جداً":per>=60?"جيد":per>=50?"مقبول":"راسب";let st=(tabSwitches>=1||copyAttempts>=1)?"غشاش":"ناجح";document.getElementById("score").innerText="جاوبت صح "+c+" من 6 - درجتك: "+score+" / 15 + المقالي 5 = 20";document.getElementById("percent").innerText="النسبة: "+per+"% - التقدير: "+grade;document.getElementById("status").innerText="الحالة: "+st;document.getElementById("details").innerHTML=det;let nm=document.getElementById("myName").value;students.unshift({name:nm,seat:"#2026101",sub:"الفرقة الثالثة",grade:per+"%",status:st==="غشاش"?"راسب":"ناجح"});render();}
+let role='طالب', curSubj='', current=0, userAnswers=["","","","","","",""], tabSwitches=0, copyAttempts=0, timeLeft=900, timerInterval;
+let subjects=[
+{name:'Applied Physics',ar:'فيزياء تطبيقية',icon:'⚛️'},
+{name:'Statistics',ar:'إحصاء',icon:'📊'},
+{name:'Introduction to Information System',ar:'مقدمة نظم معلومات',icon:'💻'},
+{name:'Mathematics',ar:'رياضيات',icon:'➗'},
+{name:'Information Technology',ar:'تكنولوجيا المعلومات',icon:'🖥️'},
+{name:'Digital Transformation Culture',ar:'ثقافة التحول الرقمي',icon:'🌐'},
+{name:'English Language',ar:'اللغة الإنجليزية',icon:'🔤'}];
+let baseQs=[
+{q:'ما هو المفهوم الأساسي لهذه المادة؟',o:['فهم الأساسيات وتطبيقها عملياً','حفظ فقط بدون فهم','إلغاء التكنولوجيا','طباعة الأوراق'],c:0},
+{q:'أي مما يلي يعتبر مثالاً عملياً عليها؟',o:['استخدامها في المشاريع والامتحانات الإلكترونية','الكتابة على الورق فقط','إرسال خطابات','الآلة الكاتبة'],c:0},
+{q:'ما أهم فائدة من دراستها؟',o:['توفير الوقت وزيادة الدقة وتطوير المهارات','زيادة الأوراق','إبطاء العمل','صعوبة الوصول'],c:0},
+{q:'أي أداة تستخدم فيها؟',o:['المنصات الإلكترونية والتطبيقات الحديثة','الآلة الحاسبة فقط','السبورة فقط','الراديو'],c:0},
+{q:'دراسة هذه المادة تساعد على تطوير مهاراتك في سوق العمل. (صح أم غلط؟)',o:['صح','غلط'],c:0,tf:true},
+{q:'هذه المادة ليس لها أي تطبيق عملي في الحياة. (صح أم غلط؟)',o:['صح','غلط'],c:1,tf:true},
+{q:'اكتب مقال قصير: ما هو دور هذه المادة في تطوير مستقبلك؟ وكيف ستستفيد منها؟',o:[],essay:true}];
+let questions=[];
+function setRole(r){role=r;document.getElementById('roleTxt').innerText='اختر نوع الحساب: '+r;document.getElementById('adminFields').style.display=r=='إدارة'?'block':'none';}
+function goSubjects(){
+if(!document.getElementById('name').value||!document.getElementById('code').value){alert('اكتب اسمك ورقم الجلوس');return;}
+document.getElementById('login').style.display='none';document.getElementById('subjects').style.display='block';
+document.getElementById('stuInfo').innerText='أهلاً '+document.getElementById('name').value+' | كود: '+document.getElementById('code').value+' | '+document.getElementById('grp').value;
+renderSubjects();}
+function renderSubjects(){
+let h='';let all=JSON.parse(localStorage.getItem('nagham_grades')||'[]');let me=all.filter(s=>s.code==document.getElementById('code').value);
+subjects.forEach(s=>{let done=me.find(x=>x.subject==s.name);h+=`<div class="subj" onclick="chooseSubj('${s.name}')">${s.icon}<b>${s.name}</b><span>${s.ar}</span><br><span>${done?'✅ تم: '+done.score+'/20 - '+done.grade:'⬜ لم تمتحن بعد - اضغط للبدء'}</span></div>`;});
+document.getElementById('subjList').innerHTML=h;}
+function backSubjects(){document.querySelectorAll('.card').forEach(d=>d.style.display='none');document.getElementById('subjects').style.display='block';renderSubjects();}
+function chooseSubj(n){curSubj=n;questions=JSON.parse(JSON.stringify(baseQs));questions[0].q='ما هو المفهوم الأساسي لمادة '+n+'؟';questions[6].q='اكتب مقال قصير: ما هو دور مادة '+n+' في تطوير مستقبلك؟';current=0;userAnswers=["","","","","","",""];tabSwitches=0;copyAttempts=0;timeLeft=900;
+document.querySelectorAll('.card').forEach(d=>d.style.display='none');document.getElementById('instr').style.display='block';document.getElementById('instrTitle').innerText='امتحان: '+n;}
+function startExam(){document.getElementById('instr').style.display='none';document.getElementById('exam').style.display='block';document.getElementById('examInfo').innerText=document.getElementById('name').value+' | '+curSubj+' | '+document.getElementById('grp').value;showQ();clearInterval(timerInterval);timerInterval=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').innerText=m+':'+(s<10?'0':'')+s;if(timeLeft<=0)finish();},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tabSwitches++;document.getElementById('tabCount').innerText=tabSwitches;alert('⚠️ تم رصد خروجك!');}});
+document.addEventListener('copy',e=>{e.preventDefault();copyAttempts++;document.getElementById('copyCount').innerText=copyAttempts;alert('⚠️ النسخ ممنوع!');});}
+function showQ(){let qq=questions[current];document.getElementById('q').innerText='السؤال '+(current+1)+' من 7: '+qq.q;
+if(qq.essay){document.getElementById('options').innerHTML='';document.getElementById('essayInput').style.display='block';document.getElementById('essayInput').value=userAnswers[current];}
+else{document.getElementById('essayInput').style.display='none';let html='';let letters=['A','B','C','D'];qq.o.forEach((o,i)=>{html+=`<button class="opt" onclick="choose(${i},this)">${qq.tf?'✅ ':letters[i]+') '}${o}</button>`;});document.getElementById('options').innerHTML=html;}}
+function choose(i,btn){userAnswers[current]=qqText(i);let ok=i==questions[current].c;btn.className='opt '+(ok?'correct':'wrong');}
+function qqText(i){return questions[current].o[i];}
+function saveEssay(){if(questions[current].essay)userAnswers[current]=document.getElementById('essayInput').value;}
+function nextQ(){saveEssay();if(current<6){current++;showQ();}}function prevQ(){saveEssay();if(current>0){current--;showQ();}}
+function finish(){saveEssay();clearInterval(timerInterval);document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';
+let correct=0,details='';for(let i=0;i<6;i++){if(userAnswers[i]==questions[i].o[questions[i].c]){correct++;details+='السؤال '+(i+1)+': صح ✅<br>';}else{details+='السؤال '+(i+1)+': غلط ❌ - إجابتك: '+(userAnswers[i]||'لم تجب')+' - الصح: '+questions[i].o[questions[i].c]+'<br>';}}details+='السؤال 7 (مقالي): '+(userAnswers[6]||'لم تجب')+' - يصحح يدوياً<br>';
+let score=Math.round(correct*2.5);let percent=Math.round((correct/6)*100);let grade=percent>=90?'ممتاز':percent>=75?'جيد جداً':percent>=60?'جيد':percent>=50?'مقبول':'راسب';let cheat=(tabSwitches>=1||copyAttempts>=1);let status=cheat?'غشاش ❌':'ناجح ✅';
+document.getElementById('studentInfo').innerText=document.getElementById('name').value+' | كود: '+document.getElementById('code').value+' | المادة: '+curSubj;
+document.getElementById('score').innerText='جاوبت صح '+correct+' من 6 - درجتك: '+score+' / 15 + المقالي 5 = '+score+' / 20 (المقالي يضاف يدوياً)';
+document.getElementById('percent').innerText='النسبة: '+percent+'%';document.getElementById('grade').innerText='التقدير: '+grade;document.getElementById('status').innerText='الحالة: '+status+' - خروج: '+tabSwitches+' - نسخ: '+copyAttempts;document.getElementById('details').innerHTML=details;
+let all=JSON.parse(localStorage.getItem('nagham_grades')||'[]');all=all.filter(s=>!(s.code==document.getElementById('code').value&&s.subject==curSubj));all.push({name:document.getElementById('name').value,code:document.getElementById('code').value,subject:curSubj,grp:document.getElementById('grp').value,score:score,percent:percent+'%',grade:grade,status:status});localStorage.setItem('nagham_grades',JSON.stringify(all));}
+function showTranscript(){document.querySelectorAll('.card').forEach(d=>d.style.display='none');document.getElementById('transcript').style.display='block';
+let all=JSON.parse(localStorage.getItem('nagham_grades')||'[]');let me=all.filter(s=>s.code==document.getElementById('code').value);let total=0,done=0,html='';
+subjects.forEach(s=>{let r=me.find(x=>x.subject==s.name);if(r){total+=r.score;done++;html+=`<tr><td>${s.name}<br><small>${s.ar}</small></td><td>${r.score} / 20</td><td>${r.percent}</td><td>${r.grade}</td><td><span class="badge ${r.status.includes('غشاش')?'fail':'ok'}">${r.status}</span></td></tr>`;}else{html+=`<tr><td>${s.name}<br><small>${s.ar}</small></td><td>--</td><td>--</td><td>--</td><td><span class="badge wait">لم تمتحن</span></td></tr>`;}});
+document.getElementById('transTable').innerHTML=html;let avg=done?Math.round(total/done):0;document.getElementById('avgBig').innerText=avg+' / 20';document.getElementById('transInfo').innerText=document.getElementById('name').value+' - كود: '+document.getElementById('code').value+' - '+document.getElementById('grp').value;document.getElementById('transRank').innerText='المواد المكتملة: '+done+' من 7 | المتبقي: '+(7-done);document.getElementById('transMsg').innerText=done==7?'🎉 خلصت كل المواد!':done>=4?'عاش! قربت تخلص':'ابدأ امتحن باقي المواد من فوق 👆';}
+function showAdmin(){document.querySelectorAll('.card').forEach(d=>d.style.display='none');document.getElementById('admin').style.display='block';let all=JSON.parse(localStorage.getItem('nagham_grades')||'[]');let html='';all.forEach(s=>{html+=`<tr><td>${s.name}</td><td>${s.code}</td><td>${s.subject}</td><td>${s.grp}</td><td>${s.score}</td><td>${s.grade}</td><td>${s.status}</td></tr>`;});document.getElementById('table').innerHTML=html||'<tr><td colspan=7>لسه مفيش نتائج</td></tr>';document.getElementById('adminStats').innerText='إجمالي الامتحانات: '+all.length+' | الغشاشين: '+all.filter(s=>s.status.includes('غشاش')).length;}
+function downloadExcel(){let all=JSON.parse(localStorage.getItem('nagham_grades')||'[]');let csv='الاسم,الكود,المادة,الجروب,الدرجة,النسبة,التقدير,الحالة\n';all.forEach(s=>{csv+=s.name+','+s.code+','+s.subject+','+s.grp+','+s.score+','+s.percent+','+s.grade+','+s.status+'\n';});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='nagham_results.csv';a.click();}
+function clearAll(){if(confirm('متأكدة تمسحي الكل؟')){localStorage.removeItem('nagham_grades');showAdmin();}}
 </script>
